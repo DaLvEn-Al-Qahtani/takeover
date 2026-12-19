@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subdomain-takeover"
+dynamic = ["version"]
+description = "Detect subdomain-takeover risk from dangling DNS records pointing at unclaimed services."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DaLvEn-Al-Qahtani" }]
+keywords = ["security", "subdomain-takeover", "dns", "recon", "bug-bounty", "appsec"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+dns = ["dnspython>=2.4"]
+truststore = ["truststore>=0.9"]
+
+[project.urls]
+Homepage = "https://github.com/DaLvEn-Al-Qahtani/takeover"
+
+[project.scripts]
+takeover = "takeover.cli:main"
+
+[tool.setuptools]
+packages = ["takeover"]
+
+[tool.setuptools.dynamic]
+version = { attr = "takeover.__version__" }
